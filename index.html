@@ -3,36 +3,340 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Game Mỏ Than</title>
+  <title>Bộ Game Mỏ Than</title>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Be+Vietnam+Pro:wght@400;600;700&display=swap" />
   <style>
+    :root {
+      color-scheme: dark;
+      --bg-deep: #141b33;
+      --bg: #1e2847;
+      --card: #28355c;
+      --card-locked: #202a49;
+      --border: #3d4f82;
+      --ink: #f3f7ff;
+      --soft: #b8c7e8;
+      --cyan: #00e5ff;
+      --blue: #3a7bbd;
+      --gold: #ffce2e;
+      --gold-dark: #b9801a;
+      --green: #30d188;
+      --bounce: cubic-bezier(.34, 1.56, .64, 1);
+    }
+
+    * { box-sizing: border-box; }
+
     body {
-      font-family: system-ui, -apple-system, sans-serif;
+      margin: 0;
+      min-height: 100vh;
+      font-family: "Be Vietnam Pro", system-ui, -apple-system, sans-serif;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 20% 10%, rgba(0, 229, 255, 0.14), transparent 40%),
+        radial-gradient(circle at 80% 90%, rgba(255, 206, 46, 0.10), transparent 45%),
+        linear-gradient(180deg, var(--bg-deep) 0%, var(--bg) 100%);
+      display: flex;
+      flex-direction: column;
+    }
+
+    h1, h2, h3, .btn, .badge {
+      font-family: "Baloo 2", "Be Vietnam Pro", system-ui, sans-serif;
+    }
+
+    .wrap {
+      width: 100%;
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 40px 20px 56px;
+      flex: 1;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 36px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(0, 229, 255, 0.12);
+      border: 1px solid rgba(0, 229, 255, 0.35);
+      color: var(--cyan);
+      font-size: 14px;
+      font-weight: 600;
+      margin-bottom: 14px;
+    }
+
+    h1 {
+      margin: 0 0 10px;
+      font-size: clamp(36px, 6.5vw, 60px);
+      font-weight: 800;
+      line-height: 1.02;
+      color: var(--cyan);
+      text-shadow: 0 4px 0 var(--blue), 0 10px 28px rgba(0, 0, 0, 0.35);
+    }
+
+    .subtitle {
+      margin: 0 auto;
+      max-width: 580px;
+      color: var(--soft);
+      font-size: 16px;
+      line-height: 1.6;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 22px;
+      align-items: stretch;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      border-radius: 22px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.28);
+      transition: transform 0.2s var(--bounce), border-color 0.2s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card.live:hover {
+      transform: translateY(-4px);
+      border-color: var(--cyan);
+    }
+
+    .card.locked {
+      background: var(--card-locked);
+      border-style: dashed;
+      border-color: rgba(184, 199, 232, 0.28);
+      box-shadow: none;
+    }
+
+    .card-top {
       display: flex;
       align-items: center;
-      justify-content: center;
-      min-height: 100vh;
-      margin: 0;
-      background: #18181b;
-      color: #f4f4f5;
-      text-align: center;
-      padding: 24px;
+      justify-content: space-between;
+      gap: 12px;
     }
-    .card {
-      max-width: 480px;
-      padding: 32px;
+
+    .icon {
+      width: 54px;
+      height: 54px;
       border-radius: 16px;
-      background: #27272a;
-      border: 1px solid #3f3f46;
+      display: grid;
+      place-items: center;
+      font-size: 28px;
+      background: rgba(255, 206, 46, 0.14);
+      border: 1px solid rgba(255, 206, 46, 0.35);
     }
-    h1 { margin-top: 0; font-size: 28px; }
-    p { color: #d4d4d8; line-height: 1.6; }
+
+    .card.locked .icon {
+      background: rgba(184, 199, 232, 0.08);
+      border-color: rgba(184, 199, 232, 0.18);
+      filter: grayscale(0.7);
+      opacity: 0.75;
+    }
+
+    .badge {
+      font-size: 13px;
+      font-weight: 700;
+      padding: 4px 12px 2px;
+      border-radius: 999px;
+      letter-spacing: 0.2px;
+    }
+
+    .badge.ready {
+      background: rgba(48, 209, 136, 0.16);
+      color: var(--green);
+      border: 1px solid rgba(48, 209, 136, 0.45);
+    }
+
+    .badge.soon {
+      background: rgba(184, 199, 232, 0.1);
+      color: var(--soft);
+      border: 1px solid rgba(184, 199, 232, 0.25);
+    }
+
+    .card h2 {
+      margin: 0;
+      font-size: 24px;
+      line-height: 1.15;
+      font-weight: 800;
+      color: var(--ink);
+    }
+
+    .card h2 a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .card h2 a:hover {
+      color: var(--cyan);
+    }
+
+    .desc {
+      margin: 0;
+      color: var(--soft);
+      font-size: 14.5px;
+      line-height: 1.55;
+      flex: 1;
+    }
+
+    .actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 6px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-height: 46px;
+      padding: 10px 14px 7px;
+      border-radius: 14px;
+      text-decoration: none;
+      font-size: 16px;
+      font-weight: 700;
+      text-align: center;
+      transition: transform 0.16s var(--bounce), filter 0.15s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+      filter: brightness(1.06);
+    }
+
+    .btn:active {
+      transform: translateY(2px);
+    }
+
+    .btn-primary {
+      background: var(--gold);
+      color: #241c38;
+      box-shadow: 0 4px 0 var(--gold-dark);
+    }
+
+    .btn-secondary {
+      background: #43568a;
+      color: var(--ink);
+      box-shadow: 0 4px 0 #212c4d;
+    }
+
+    .btn-full {
+      grid-column: 1 / -1;
+    }
+
+    .btn-disabled {
+      background: rgba(184, 199, 232, 0.1);
+      color: rgba(184, 199, 232, 0.65);
+      border: 1px solid rgba(184, 199, 232, 0.18);
+      box-shadow: none;
+      pointer-events: none;
+    }
+
+    .hint {
+      font-size: 12.5px;
+      color: #9cb0d9;
+      margin-top: 2px;
+      line-height: 1.45;
+    }
+
+    footer {
+      text-align: center;
+      padding: 18px 20px 28px;
+      color: rgba(184, 199, 232, 0.72);
+      font-size: 13.5px;
+    }
+
+    footer a {
+      color: var(--cyan);
+      text-decoration: none;
+    }
+
+    footer a:hover {
+      text-decoration: underline;
+    }
+
+    @media (max-width: 480px) {
+      .wrap { padding: 28px 16px 40px; }
+      .actions { grid-template-columns: 1fr; }
+    }
   </style>
 </head>
 <body>
-  <div class="card">
-    <h1>⛏️ Game Mỏ Than</h1>
-    <p>Trang GitHub Pages đã sẵn sàng!</p>
-    <p>Hãy tải toàn bộ source code game (bao gồm file <code>index.html</code> của bạn) lên repository để thay thế trang tạm này.</p>
-  </div>
+  <main class="wrap">
+    <header>
+      <div class="eyebrow">⛏️ Tuyển tập trò chơi giáo dục</div>
+      <h1>Game Mỏ Than</h1>
+      <p class="subtitle">Chọn trò chơi bên dưới để bắt đầu. Hỗ trợ cả phiên bản máy tính lẫn điện thoại trực tiếp trên trình duyệt.</p>
+    </header>
+
+    <section class="grid" aria-label="Danh sách trò chơi">
+      <!-- Game 1 -->
+      <article class="card live">
+        <div class="card-top">
+          <div class="icon" aria-hidden="true">🪖</div>
+          <span class="badge ready">Đã sẵn sàng</span>
+        </div>
+        <h2>
+          <a href="./games/hanh-trinh-tho-mo-an-toan/">1. Hành trình Thợ mỏ An toàn</a>
+        </h2>
+        <p class="desc">
+          Ý tưởng 1 — Nhập vai thợ mỏ vượt chướng ngại vật và xử lý các tình huống an toàn lao động trong hầm lò.
+        </p>
+        <div class="actions">
+          <a class="btn btn-primary" href="./games/hanh-trinh-tho-mo-an-toan/desktop.html">💻 Máy tính</a>
+          <a class="btn btn-secondary" href="./games/hanh-trinh-tho-mo-an-toan/mobile.html">📱 Điện thoại</a>
+          <a class="btn btn-secondary btn-full" href="./games/hanh-trinh-tho-mo-an-toan/">Xem hướng dẫn &amp; chọn bản</a>
+        </div>
+        <div class="hint">Máy tính: phím mũi tên, Cách để nhảy, E để tương tác. Điện thoại: cầm dọc, chạm/vuốt để chơi.</div>
+      </article>
+
+      <!-- Game 2 -->
+      <article class="card locked">
+        <div class="card-top">
+          <div class="icon" aria-hidden="true">🚧</div>
+          <span class="badge soon">Sắp cập nhật</span>
+        </div>
+        <h2>2. Ý tưởng 2</h2>
+        <p class="desc">
+          Khu vực dành cho trò chơi thứ 2. Sẽ được bổ sung sớm.
+        </p>
+        <div class="actions">
+          <span class="btn btn-disabled btn-full">Chưa phát hành</span>
+        </div>
+      </article>
+
+      <!-- Game 3 -->
+      <article class="card locked">
+        <div class="card-top">
+          <div class="icon" aria-hidden="true">💎</div>
+          <span class="badge soon">Sắp cập nhật</span>
+        </div>
+        <h2>3. Ý tưởng 3</h2>
+        <p class="desc">
+          Khu vực dành cho trò chơi thứ 3. Sẽ được bổ sung sớm.
+        </p>
+        <div class="actions">
+          <span class="btn btn-disabled btn-full">Chưa phát hành</span>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <footer>
+    Lưu trữ trên <a href="https://github.com/dangthuylinh13042006-meo/game-mo-than" target="_blank" rel="noopener">GitHub Pages · game-mo-than</a>
+  </footer>
 </body>
 </html>

@@ -1,0 +1,10 @@
+﻿Ý TƯỞNG 1: HÀNH TRÌNH THỢ MỎ AN TOÀN
+
+1. BAN MAY TINH: bấm đúp để mở bằng Chrome hoặc Edge.
+   Phím mũi tên để đi, phím Cách để nhảy, phím E để làm.
+
+2. BAN DIEN THOAI: chép file này vào điện thoại Android, mở bằng Chrome, cầm dọc máy.
+   Chạm để đi, vuốt lên để nhảy, bấm nút vàng để làm.
+   iPhone thường không chạy được file tải về, hãy mở bằng link web.
+
+Game chạy được khi không có mạng (chữ có thể khác kiểu một chút).

@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hành trình Thợ mỏ An toàn — Chọn phiên bản</title>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Be+Vietnam+Pro:wght@400;600;700&display=swap" />
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg-deep: #141b33;
+      --bg: #1e2847;
+      --card: #28355c;
+      --border: #3d4f82;
+      --ink: #f3f7ff;
+      --soft: #b8c7e8;
+      --cyan: #00e5ff;
+      --blue: #3a7bbd;
+      --gold: #ffce2e;
+      --gold-dark: #b9801a;
+      --bounce: cubic-bezier(.34, 1.56, .64, 1);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      padding: 28px 18px;
+      font-family: "Be Vietnam Pro", system-ui, -apple-system, sans-serif;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 20% 10%, rgba(0, 229, 255, 0.14), transparent 40%),
+        linear-gradient(180deg, var(--bg-deep) 0%, var(--bg) 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    h1, h2, .btn, .tag {
+      font-family: "Baloo 2", "Be Vietnam Pro", system-ui, sans-serif;
+    }
+
+    .panel {
+      width: 100%;
+      max-width: 720px;
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      border-radius: 24px;
+      padding: 28px;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
+    }
+
+    .back {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--cyan);
+      text-decoration: none;
+      font-size: 14.5px;
+      font-weight: 600;
+      margin-bottom: 14px;
+    }
+
+    .back:hover { text-decoration: underline; }
+
+    h1 {
+      margin: 0 0 6px;
+      font-size: clamp(30px, 5.5vw, 44px);
+      line-height: 1.05;
+      color: var(--cyan);
+      text-shadow: 0 3px 0 var(--blue);
+    }
+
+    .lead {
+      margin: 0 0 22px;
+      color: var(--soft);
+      font-size: 15px;
+      line-height: 1.55;
+    }
+
+    .choices {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 16px;
+    }
+
+    .choice {
+      background: #1f2a4b;
+      border: 2px solid var(--border);
+      border-radius: 18px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      transition: border-color 0.2s ease, transform 0.2s var(--bounce);
+    }
+
+    .choice.recommended {
+      border-color: var(--gold);
+      box-shadow: 0 0 0 1px rgba(255, 206, 46, 0.25);
+    }
+
+    .choice:hover {
+      transform: translateY(-3px);
+    }
+
+    .choice-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .choice h2 {
+      margin: 0;
+      font-size: 23px;
+      line-height: 1.15;
+    }
+
+    .tag {
+      display: none;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 3px 10px 1px;
+      border-radius: 999px;
+      background: rgba(255, 206, 46, 0.18);
+      color: var(--gold);
+      border: 1px solid rgba(255, 206, 46, 0.45);
+      white-space: nowrap;
+    }
+
+    .choice.recommended .tag {
+      display: inline-block;
+    }
+
+    .choice p {
+      margin: 0;
+      color: var(--soft);
+      font-size: 14px;
+      line-height: 1.55;
+      flex: 1;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 48px;
+      padding: 10px 16px 7px;
+      border-radius: 14px;
+      text-decoration: none;
+      font-size: 18px;
+      font-weight: 700;
+      margin-top: 6px;
+      transition: transform 0.15s var(--bounce), filter 0.15s ease;
+    }
+
+    .btn:hover { transform: translateY(-2px); filter: brightness(1.06); }
+    .btn:active { transform: translateY(2px); }
+
+    .btn-gold {
+      background: var(--gold);
+      color: #241c38;
+      box-shadow: 0 4px 0 var(--gold-dark);
+    }
+
+    .btn-blue {
+      background: #43568a;
+      color: var(--ink);
+      box-shadow: 0 4px 0 #212c4d;
+    }
+
+    .note {
+      margin-top: 20px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: rgba(0, 229, 255, 0.08);
+      border: 1px solid rgba(0, 229, 255, 0.25);
+      color: var(--soft);
+      font-size: 13.5px;
+      line-height: 1.5;
+    }
+  </style>
+</head>
+<body>
+  <main class="panel">
+    <a class="back" href="../../">← Quay lại danh sách Game Mỏ Than</a>
+    <h1>⛏️ Hành trình Thợ mỏ An toàn</h1>
+    <p class="lead">Ý tưởng 1 — Chọn phiên bản phù hợp với thiết bị của bạn để có trải nghiệm điều khiển tốt nhất.</p>
+
+    <section class="choices">
+      <div class="choice" id="card-desktop">
+        <div class="choice-head">
+          <h2>💻 Bản Máy Tính</h2>
+          <span class="tag">Gợi ý</span>
+        </div>
+        <p>Dùng bàn phím: <strong>phím mũi tên</strong> để di chuyển, <strong>phím Cách (Space)</strong> để nhảy, <strong>phím E</strong> để tương tác.</p>
+        <a class="btn btn-gold" href="./desktop.html">Chơi bản máy tính</a>
+      </div>
+
+      <div class="choice" id="card-mobile">
+        <div class="choice-head">
+          <h2>📱 Bản Điện Thoại</h2>
+          <span class="tag">Gợi ý</span>
+        </div>
+        <p>Cầm <strong>dọc màn hình</strong>: <strong>chạm</strong> để đi, <strong>vuốt lên</strong> để nhảy, bấm <strong>nút vàng</strong> để tương tác.</p>
+        <a class="btn btn-blue" href="./mobile.html">Chơi bản điện thoại</a>
+      </div>
+    </section>
+
+    <div class="note">
+      Mẹo: Mở trực tiếp bằng link web trên Chrome, Edge hoặc Safari (kể cả iPhone đều chơi tốt).
+    </div>
+  </main>
+
+  <script>
+    const isMobile = /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent) ||
+      (window.matchMedia && window.matchMedia("(pointer: coarse)").matches && window.innerWidth < 900);
+    const desktopCard = document.getElementById("card-desktop");
+    const mobileCard = document.getElementById("card-mobile");
+    const desktopBtn = desktopCard.querySelector(".btn");
+    const mobileBtn = mobileCard.querySelector(".btn");
+    if (isMobile) {
+      mobileCard.classList.add("recommended");
+      mobileBtn.classList.remove("btn-blue");
+      mobileBtn.classList.add("btn-gold");
+      desktopBtn.classList.remove("btn-gold");
+      desktopBtn.classList.add("btn-blue");
+    } else {
+      desktopCard.classList.add("recommended");
+    }
+  </script>
+</body>
+</html>
