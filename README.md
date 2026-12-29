@@ -12,7 +12,8 @@ Tổng hợp bộ 3 trò chơi giáo dục chủ đề mỏ than, chạy trực 
    - Bản điện thoại: [`mobile.html`](https://dangthuylinh13042006-meo.github.io/game-mo-than/games/hanh-trinh-tho-mo-an-toan/mobile.html)
 2. **Trực ban An toàn** *(Đã sẵn sàng)*
    - Chơi ngay (máy tính & điện thoại): [`/games/truc-ban-an-toan/`](https://dangthuylinh13042006-meo.github.io/game-mo-than/games/truc-ban-an-toan/)
-3. **Ý tưởng 3** *(Sắp cập nhật)*
+3. **Đường lò không sai sót** *(Đã sẵn sàng)*
+   - Chơi ngay (3D, máy tính & điện thoại): [`/games/duong-lo-khong-sai-sot/`](https://dangthuylinh13042006-meo.github.io/game-mo-than/games/duong-lo-khong-sai-sot/)
 
 ## Cấu trúc thư mục
 
@@ -26,13 +27,23 @@ game-mo-than/
     │   ├── desktop.html                 # Bản máy tính
     │   ├── mobile.html                  # Bản điện thoại
     │   └── DOC-TRUOC-KHI-CHOI.txt       # Hướng dẫn gốc
-    └── truc-ban-an-toan/                # Game 2
+    ├── truc-ban-an-toan/                # Game 2
+    │   ├── index.html
+    │   ├── style.css
+    │   ├── data.js
+    │   ├── art.js
+    │   ├── scene.js
+    │   ├── sound.js
+    │   ├── game.js
+    │   └── README.md
+    └── duong-lo-khong-sai-sot/          # Game 3 (3D Three.js)
         ├── index.html
         ├── style.css
-        ├── data.js
-        ├── art.js
-        ├── scene.js
-        ├── sound.js
+        ├── three.min.js
+        ├── three.LICENSE.txt
+        ├── people.js
+        ├── audio.js
+        ├── world.js
         ├── game.js
         └── README.md
 ```
